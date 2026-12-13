@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <title>forphone</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- AMT-AK (salinan dari app phone Istigfar + Ilmu). Fail sekali repo: manifest.json, sw.js, icon-192.png, icon-512.png,
+       icon-maskable-512.png, apple-touch-icon.png dan SuperSayaz.mp3 (audio sama dengan app phone). -->
+  <meta name="theme-color" content="#020617" />
+  <meta name="description" content="AMT-AK: Modul Transisi Kognitif. Aktivasi Solat." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="forphone" />
+  <style>
+    :root {
+      --bg: #020617;
+      --text: #e5e7eb;
+      --subtext: #9ca3af;
+      --border-soft: #1f2937;
+      --border-mid: #4b5563;
+      --grad1: #6366f1;
+      --grad2: #8b5cf6;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      overscroll-behavior-y: none;
+      overflow: hidden;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      max-height: 100dvh;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      backdrop-filter: blur(18px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .section {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+    .section.active { display: flex; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      z-index: 10;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar-title { font-size: 1.1rem; font-weight: 600; }
+    .topbar-sub { font-size: 0.8rem; color: var(--subtext); }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-mid);
+      font-size: 0.75rem;
+      color: var(--subtext);
+      background: rgba(15, 23, 42, 0.9);
+    }
+    #toast-notification {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(99, 102, 241, 0.95);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 9999;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast-notification.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="card">
+      <div id="toast-notification"></div>
+
+      <section id="section-amt-ak" class="section active">
+        <div class="topbar">
+          <span class="chip" style="border-color:#10b981; color:#34d399;">📱 forphone</span>
+          <div style="text-align:right;">
+            <div class="topbar-title" style="color:#34d399;">🎧 AMT-AK</div>
+            <div class="topbar-sub">Modul Transisi Kognitif</div>
+          </div>
+        </div>
+
+        <div style="margin:auto 0; display:flex; flex-direction:column; gap:14px;">
+          <div style="background:radial-gradient(circle at top left,#020617 0,#030712 45%,#000 100%); border-radius:14px; border:1px solid #1f2937; padding:24px 20px; box-shadow:0 20px 35px rgba(0,0,0,.85);">
+            <div style="font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#e5e7eb; margin-bottom:8px;">AMT-AK 🎧</div>
+            <div style="height:1px; background:linear-gradient(to right,transparent,rgba(148,163,184,.4),transparent); margin-bottom:14px;"></div>
+            <div style="font-size:.72rem; color:#9ca3af; margin-bottom:4px;">Modul Transisi Kognitif: Durasi Audio ke Output Produktif</div>
+            <div style="font-size:.72rem; color:#9ca3af; margin-bottom:4px;">Input Audio Diskret: SuperSayaz.mp3</div>
+            <div style="font-size:.72rem; color:#9ca3af; margin-bottom:20px;" id="amt-status">Sistem Sedia (Inisialisasi)</div>
+
+            <button id="btn-amt-start" style="width:100%; border:none; border-radius:999px; padding:12px 14px; font-size:.88rem; cursor:pointer; color:#e5e7eb; background:linear-gradient(135deg,#6366f1,#8b5cf6); box-shadow:0 0 0 1px rgba(148,163,184,.18),0 10px 22px rgba(15,23,42,.9); margin-bottom:10px;">
+              MULA AKTIVASI STREAM
+            </button>
+            <button id="btn-amt-stop" style="width:100%; border-radius:999px; padding:12px 14px; font-size:.88rem; cursor:pointer; color:#e5e7eb; background:rgba(15,23,42,.7); border:1px solid #1f2937; box-shadow:none;">
+              HENTI INTERUPSI
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // ── AMT-AK (sama seperti app phone) ──
+    const amtAudio = new Audio('SuperSayaz.mp3');
+    amtAudio.preload = 'auto';
+    const amtStatus = document.getElementById('amt-status');
+    const toastNotification = document.getElementById('toast-notification');
+    const MESEJ_TIADA_AUDIO = 'Fail SuperSayaz.mp3 tiada. Muat naik fail itu ke repo yang sama.';
+    let toastTimeout = null;
+
+    function showToast(message, duration = 3500) {
+      toastNotification.textContent = message;
+      toastNotification.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      if (duration > 0) toastTimeout = setTimeout(() => toastNotification.classList.remove('show'), duration);
+    }
+
+    // Fail audio tidak dijumpai atau tidak boleh dibaca
+    function audioRosak() {
+      return !!(amtAudio.error && (amtAudio.error.code === 2 || amtAudio.error.code === 4));
+    }
+
+    function tandaAudioRosak() {
+      amtStatus.textContent = '⚠ ' + MESEJ_TIADA_AUDIO;
+      amtStatus.style.color = '#f97373';
+    }
+
+    document.getElementById('btn-amt-start').addEventListener('click', () => {
+      amtAudio.currentTime = 0;
+      amtAudio.play().catch(() => {
+        if (audioRosak()) { tandaAudioRosak(); showToast(MESEJ_TIADA_AUDIO); }
+        else showToast('Sila berinteraksi dengan skrin dahulu.');
+      });
+      amtStatus.textContent = '▶ Stream Aktif — Sedang Bermain...';
+      amtStatus.style.color = '#34d399';
+    });
+
+    document.getElementById('btn-amt-stop').addEventListener('click', () => {
+      amtAudio.pause();
+      amtAudio.currentTime = 0;
+      amtStatus.textContent = '⏹ Stream Dihenti';
+      amtStatus.style.color = '#9ca3af';
+    });
+
+    amtAudio.addEventListener('ended', () => {
+      amtStatus.textContent = '✅ Selesai — Pergi Solat!';
+      amtStatus.style.color = '#fbbf24';
+    });
+
+    amtAudio.addEventListener('error', () => {
+      if (audioRosak()) tandaAudioRosak();
+    });
+
+    // Nama dan logo pada skrin kunci semasa audio dimainkan
+    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'AMT-AK',
+        artist: 'Aktivasi Solat',
+        album: 'forphone',
+        artwork: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+        ]
+      });
+    }
+
+    // PWA: daftar service worker supaya app boleh dipasang dan dibuka tanpa internet
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(e => console.warn('Service worker gagal didaftar:', e));
+      });
+    }
+  </script>
+</body>
+</html>
